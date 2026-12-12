@@ -17,6 +17,21 @@ func _init() -> void:
 	assert(g.score == g.DRINKS[drink] + 100, "price + perfect bonus")
 
 	g.start()
+	g.tick(0.1)
+	var t0 = g.tickets[0]
+	assert(t0.caffeine >= 10 and t0.caffeine <= 50, "each ticket rolls caffeine")
+	g.tick(20.0)
+	var before: float = g.caffeine
+	assert(before < g.CAFFEINE_MAX, "caffeine drains")
+	assert(g.drink(t0.drink) == t0.caffeine, "drinking gives that ticket's caffeine")
+	assert(is_equal_approx(g.caffeine, minf(before + t0.caffeine, g.CAFFEINE_MAX)), "caffeine goes up, capped")
+	assert(t0 in g.tickets, "drinking does not close the ticket")
+	g.caffeine = 0.0
+	assert(g.speed_scale() == g.SLOW_SPEED, "no caffeine = slow")
+	g.caffeine = g.CAFFEINE_MAX
+	assert(g.speed_scale() == 1.0, "full caffeine = full speed")
+
+	g.start()
 	for i in 60:
 		g.tick(1.0)
 	assert(g.tickets.size() == 3, "never more than 3 tickets")

@@ -1,9 +1,13 @@
 extends CanvasLayer
 ## Top bar: ticket rail on the left, score and clock on the right. Starts the rush.
+## Each ticket gets its own card: it pops in when ordered, shakes red when it expires, floats away when served.
+## Bottom left: the barista's caffeine meter, red and pulsing when low.
 
 const GREEN := Color("6a9c3c")
 const YELLOW := Color("e0a030")
 const RED := Color("c0442a")
+const COFFEE := Color("7b4a2a")
+const GOLD := Color(1.4, 1.2, 0.7) # modulate above 1 = glow, for the new-order flash
 const CUP := preload("res://art/cozy/cups/cup_coffee.png")
 const MUG := preload("res://art/cozy/cups/mug_green.png")
 const ICONS := {"espresso": [CUP], "latte": [MUG], "double": [CUP, CUP]}
@@ -11,6 +15,10 @@ const ICONS := {"espresso": [CUP], "latte": [MUG], "double": [CUP, CUP]}
 var rail := HBoxContainer.new()
 var score_label := Label.new()
 var clock_label := Label.new()
+var cards := {} # Game.Ticket -> its card
+var caffeine_card := PanelContainer.new()
+var caffeine_bar := ProgressBar.new()
+var caffeine_fill := StyleBoxFlat.new()
 
 
 func _ready() -> void:
@@ -27,48 +35,129 @@ func _ready() -> void:
 		card.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		card.add_child(label)
 		bar.add_child(card)
+	_make_caffeine_meter()
+	Game.caffeine_gained.connect(func(_amount): _bounce(caffeine_card))
+	Game.ticket_added.connect(_on_ticket_added)
+	Game.ticket_expired.connect(_on_ticket_expired)
+	Game.drink_served.connect(func(t, _points, _perfect): _on_ticket_served(t))
 	Game.rush_over.connect(func(_score, _stars): get_tree().change_scene_to_file("res://ui/results.tscn"))
 	Game.start()
 
 
 func _process(_delta: float) -> void:
-	while rail.get_child_count() < Game.tickets.size():
-		rail.add_child(_make_card())
-	while rail.get_child_count() > Game.tickets.size():
-		var extra := rail.get_child(-1)
-		rail.remove_child(extra)
-		extra.queue_free()
-	for i in Game.tickets.size():
-		var t = Game.tickets[i]
-		var card := rail.get_child(i)
-		if card.get_meta("drink", "") != t.drink:
-			card.set_meta("drink", t.drink)
-			card.get_node("Box/Drink").text = t.drink.capitalize()
-			_set_icons(card.get_node("Box/Icons"), ICONS[t.drink])
+	for t in cards:
 		var fraction: float = t.time_left / Game.TICKET_TIME
-		var timer: ProgressBar = card.get_node("Box/Timer")
+		var timer: ProgressBar = cards[t].get_node("Box/Timer")
 		timer.value = fraction
 		timer.get_theme_stylebox("fill").bg_color = GREEN if fraction > 0.5 else YELLOW if fraction > 0.2 else RED
+	caffeine_bar.value = Game.caffeine
+	var low := Game.caffeine < Game.CAFFEINE_LOW
+	caffeine_fill.bg_color = RED if low else COFFEE
+	# pulse while low so it's noticed mid-rush
+	caffeine_card.modulate = Color(1, 1, 1).lerp(Color(1, 0.6, 0.55), (sin(Time.get_ticks_msec() / 150.0) + 1) / 2) if low else Color.WHITE
 	score_label.text = "%d pts" % Game.score
 	var secs := ceili(Game.time_left)
 	clock_label.text = "%d:%02d" % [secs / 60, secs % 60]
 
 
-func _make_card() -> PanelContainer:
+func _on_ticket_added(t) -> void:
+	var card := _make_card(t.drink, t.caffeine)
+	rail.add_child(card)
+	cards[t] = card
+	# pop in: grow from half size with a little overshoot, flash gold, settle
+	card.modulate = Color(GOLD, 0.0)
+	var tw := card.create_tween().set_parallel()
+	# .from(): the rail resets scale to 1 when it lays the card out, so set the start here
+	tw.tween_property(card, "scale", Vector2.ONE, 0.4).from(Vector2(0.5, 0.5)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(card, "modulate:a", 1.0, 0.15)
+	tw.chain().tween_property(card, "modulate", Color.WHITE, 0.5)
+
+
+func _on_ticket_expired(t) -> void:
+	var card = _take_card(t)
+	if not card:
+		return
+	# flash red and shake, then shrink away
+	var tw: Tween = card.create_tween()
+	tw.tween_property(card, "modulate", Color(1, 0.45, 0.4), 0.08)
+	for angle in [-0.12, 0.12, -0.08, 0.08, 0.0]:
+		tw.tween_property(card, "rotation", angle, 0.05)
+	tw.tween_property(card, "scale", Vector2(0.3, 0.3), 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(card, "modulate:a", 0.0, 0.2)
+	tw.tween_callback(card.queue_free)
+
+
+func _on_ticket_served(t) -> void:
+	var card = _take_card(t)
+	if not card:
+		return
+	# float up and fade
+	var tw: Tween = card.create_tween().set_parallel()
+	tw.tween_property(card, "position:y", card.position.y - 30, 0.3).set_ease(Tween.EASE_OUT)
+	tw.tween_property(card, "modulate:a", 0.0, 0.3)
+	tw.chain().tween_callback(card.queue_free)
+
+
+## Forget the card so _process stops updating it; the caller animates it out and frees it.
+func _take_card(t) -> Control:
+	var card: Control = cards.get(t)
+	if not card:
+		return null
+	cards.erase(t)
+	return card
+
+
+func _make_caffeine_meter() -> void:
+	caffeine_card.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 16)
+	caffeine_card.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	caffeine_card.resized.connect(func(): caffeine_card.pivot_offset = caffeine_card.size / 2)
+	add_child(caffeine_card)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	caffeine_card.add_child(row)
+	var label := Label.new()
+	label.text = "Caffeine"
+	row.add_child(label)
+	caffeine_bar.max_value = Game.CAFFEINE_MAX
+	caffeine_bar.show_percentage = false
+	caffeine_bar.custom_minimum_size = Vector2(240, 20)
+	caffeine_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	caffeine_bar.add_theme_stylebox_override("fill", caffeine_fill)
+	row.add_child(caffeine_bar)
+
+
+func _bounce(node: Control) -> void:
+	node.create_tween().tween_property(node, "scale", Vector2.ONE, 0.3).from(Vector2(1.15, 1.15)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _make_card(drink_name: String, caffeine: int) -> PanelContainer:
 	var card := PanelContainer.new()
 	card.custom_minimum_size = Vector2(150, 0)
+	card.resized.connect(func(): card.pivot_offset = card.size / 2) # scale and shake around the middle
 	var box := VBoxContainer.new()
 	box.name = "Box"
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	card.add_child(box)
 	var icons := HBoxContainer.new()
-	icons.name = "Icons"
 	icons.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_child(icons)
+	for tex in ICONS[drink_name]:
+		var icon := TextureRect.new()
+		icon.texture = tex
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.custom_minimum_size = Vector2(40, 36) # 4x the 10x9 sprite
+		icons.add_child(icon)
 	var drink := Label.new()
-	drink.name = "Drink"
+	drink.text = drink_name.capitalize()
 	drink.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(drink)
+	var buzz := Label.new() # what drinking this order would give the barista instead
+	buzz.text = "+%d caffeine" % caffeine
+	buzz.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	buzz.add_theme_font_size_override("font_size", 16)
+	buzz.add_theme_color_override("font_color", COFFEE)
+	box.add_child(buzz)
 	var timer := ProgressBar.new()
 	timer.name = "Timer"
 	timer.max_value = 1.0
@@ -77,15 +166,3 @@ func _make_card() -> PanelContainer:
 	timer.add_theme_stylebox_override("fill", StyleBoxFlat.new()) # own copy so each card's color is separate
 	box.add_child(timer)
 	return card
-
-
-func _set_icons(row: HBoxContainer, textures: Array) -> void:
-	for c in row.get_children():
-		c.queue_free()
-	for tex in textures:
-		var icon := TextureRect.new()
-		icon.texture = tex
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.custom_minimum_size = Vector2(40, 36) # 4x the 10x9 sprite
-		row.add_child(icon)
