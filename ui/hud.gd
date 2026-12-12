@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## Top bar: ticket rail on the left, score and clock on the right. Starts the rush.
 ## Each ticket gets its own card: it pops in when ordered, shakes red when it expires, floats away when served.
-## Bottom left: the barista's caffeine meter, one cup per point, red and pulsing when low.
+## Bottom left: the barista's caffeine meter, one spinning coffee bean per point, red and pulsing when low.
 
 const GREEN := Color("6a9c3c")
 const YELLOW := Color("e0a030")
@@ -10,6 +10,8 @@ const COFFEE := Color("7b4a2a")
 const GOLD := Color(1.4, 1.2, 0.7) # modulate above 1 = glow, for the new-order flash
 const CUP := preload("res://art/cozy/cups/cup_coffee.png")
 const MUG := preload("res://art/cozy/cups/mug_green.png")
+const BEAN_SHEET := preload("res://art/cozy/counter/rotatingCoffeeBean-Sheet.png") # 8 frames, 16x16
+const BEAN_FPS := 10.0
 const ICONS := {"espresso": [CUP], "latte": [MUG], "double": [CUP, CUP]}
 
 var rail := HBoxContainer.new()
@@ -17,7 +19,7 @@ var score_label := Label.new()
 var clock_label := Label.new()
 var cards := {} # Game.Ticket -> its card
 var caffeine_card := PanelContainer.new()
-var meter_cups: Array[TextureRect] = []
+var beans: Array[TextureRect] = []
 
 
 func _ready() -> void:
@@ -51,9 +53,12 @@ func _process(_delta: float) -> void:
 		timer.get_theme_stylebox("fill").bg_color = GREEN if fraction > 0.5 else YELLOW if fraction > 0.2 else RED
 	var low := Game.caffeine <= Game.CAFFEINE_LOW
 	var tint := Color(1, 0.55, 0.5) if low else Color.WHITE
-	for i in meter_cups.size():
-		var amount := clampf(Game.caffeine - i, 0.0, 1.0) # the rightmost cup empties first
-		meter_cups[i].modulate = Color(tint, lerpf(0.2, 1.0, amount))
+	var frame := int(Time.get_ticks_msec() / 1000.0 * BEAN_FPS)
+	for i in beans.size():
+		var amount := clampf(Game.caffeine - i, 0.0, 1.0) # the rightmost bean empties first
+		beans[i].modulate = Color(tint, lerpf(0.2, 1.0, amount))
+		# full beans spin, one frame apart so the row ripples; draining and empty ones hold still
+		beans[i].texture.region.position.x = 16 * ((frame + i) % 8 if amount >= 1.0 else 0)
 	# pulse while low so it's noticed mid-rush
 	caffeine_card.modulate = Color(1, 1, 1).lerp(Color(1, 0.6, 0.55), (sin(Time.get_ticks_msec() / 150.0) + 1) / 2) if low else Color.WHITE
 	score_label.text = "%d pts" % Game.score
@@ -119,17 +124,20 @@ func _make_caffeine_meter() -> void:
 	var label := Label.new()
 	label.text = "Caffeine"
 	row.add_child(label)
-	var cup_row := HBoxContainer.new()
-	cup_row.add_theme_constant_override("separation", 2)
-	row.add_child(cup_row)
+	var bean_row := HBoxContainer.new()
+	bean_row.add_theme_constant_override("separation", 0)
+	row.add_child(bean_row)
 	for i in int(Game.CAFFEINE_MAX):
-		var cup := TextureRect.new()
-		cup.texture = CUP # cozy pack sprite; swap for the artist's bean sprite when there is one
-		cup.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		cup.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		cup.custom_minimum_size = Vector2(30, 27) # 3x the 10x9 sprite
-		cup_row.add_child(cup)
-		meter_cups.append(cup)
+		var bean := TextureRect.new()
+		var atlas := AtlasTexture.new() # one frame of the sheet; _process moves the region
+		atlas.atlas = BEAN_SHEET
+		atlas.region = Rect2(0, 0, 16, 16)
+		bean.texture = atlas
+		bean.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		bean.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		bean.custom_minimum_size = Vector2(32, 32) # 2x the 16x16 frame
+		bean_row.add_child(bean)
+		beans.append(bean)
 
 
 func _bounce(node: Control) -> void:
