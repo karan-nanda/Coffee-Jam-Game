@@ -1,2 +1,29 @@
+# Godot 4
 .godot/
+.import/
+*.translation
+mono_crash.*.json
+
+# Export output
 build/
+export/
+*.pck
+*.zip
+
+# Godot editor binaries (download your own, don't commit them)
+*.exe
+
+# Mono/C#
+.mono/
+data_*/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
