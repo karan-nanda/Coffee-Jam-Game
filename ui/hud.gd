@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## Top bar: ticket rail on the left, score and clock on the right. Starts the rush.
 ## Each ticket gets its own card: it pops in when ordered, shakes red when it expires, floats away when served.
-## Bottom left: the barista's caffeine meter, red and pulsing when low.
+## Bottom left: the barista's caffeine meter, one cup per point, red and pulsing when low.
 
 const GREEN := Color("6a9c3c")
 const YELLOW := Color("e0a030")
@@ -17,8 +17,7 @@ var score_label := Label.new()
 var clock_label := Label.new()
 var cards := {} # Game.Ticket -> its card
 var caffeine_card := PanelContainer.new()
-var caffeine_bar := ProgressBar.new()
-var caffeine_fill := StyleBoxFlat.new()
+var meter_cups: Array[TextureRect] = []
 
 
 func _ready() -> void:
@@ -50,9 +49,11 @@ func _process(_delta: float) -> void:
 		var timer: ProgressBar = cards[t].get_node("Box/Timer")
 		timer.value = fraction
 		timer.get_theme_stylebox("fill").bg_color = GREEN if fraction > 0.5 else YELLOW if fraction > 0.2 else RED
-	caffeine_bar.value = Game.caffeine
-	var low := Game.caffeine < Game.CAFFEINE_LOW
-	caffeine_fill.bg_color = RED if low else COFFEE
+	var low := Game.caffeine <= Game.CAFFEINE_LOW
+	var tint := Color(1, 0.55, 0.5) if low else Color.WHITE
+	for i in meter_cups.size():
+		var amount := clampf(Game.caffeine - i, 0.0, 1.0) # the rightmost cup empties first
+		meter_cups[i].modulate = Color(tint, lerpf(0.2, 1.0, amount))
 	# pulse while low so it's noticed mid-rush
 	caffeine_card.modulate = Color(1, 1, 1).lerp(Color(1, 0.6, 0.55), (sin(Time.get_ticks_msec() / 150.0) + 1) / 2) if low else Color.WHITE
 	score_label.text = "%d pts" % Game.score
@@ -118,12 +119,17 @@ func _make_caffeine_meter() -> void:
 	var label := Label.new()
 	label.text = "Caffeine"
 	row.add_child(label)
-	caffeine_bar.max_value = Game.CAFFEINE_MAX
-	caffeine_bar.show_percentage = false
-	caffeine_bar.custom_minimum_size = Vector2(240, 20)
-	caffeine_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	caffeine_bar.add_theme_stylebox_override("fill", caffeine_fill)
-	row.add_child(caffeine_bar)
+	var cup_row := HBoxContainer.new()
+	cup_row.add_theme_constant_override("separation", 2)
+	row.add_child(cup_row)
+	for i in int(Game.CAFFEINE_MAX):
+		var cup := TextureRect.new()
+		cup.texture = CUP # cozy pack sprite; swap for the artist's bean sprite when there is one
+		cup.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		cup.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		cup.custom_minimum_size = Vector2(30, 27) # 3x the 10x9 sprite
+		cup_row.add_child(cup)
+		meter_cups.append(cup)
 
 
 func _bounce(node: Control) -> void:
@@ -166,3 +172,4 @@ func _make_card(drink_name: String, caffeine: int) -> PanelContainer:
 	timer.add_theme_stylebox_override("fill", StyleBoxFlat.new()) # own copy so each card's color is separate
 	box.add_child(timer)
 	return card
+

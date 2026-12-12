@@ -21,10 +21,10 @@ const PERFECT_BONUS := 100
 const EXPIRE_PENALTY := 20
 const STAR_SCORES := [300, 550, 800]
 # Caffeine: the barista's stamina. Not in the design doc; tune in playtests.
-const CAFFEINE_MAX := 100.0
-const CAFFEINE_DRAIN := 2.5 # per second: full to empty in 40 s
-const CAFFEINE_GAIN := [10, 50] # each ticket rolls its own amount, whatever the drink
-const CAFFEINE_LOW := 30.0 # below this the barista slows down...
+const CAFFEINE_MAX := 10.0
+const CAFFEINE_DRAIN := CAFFEINE_MAX / 120.0 # per second: full to empty in 120 s
+const CAFFEINE_GAIN := [1, 5] # each ticket rolls its own amount, whatever the drink
+const CAFFEINE_LOW := 3.0 # at or below this the meter is red and the barista slows down...
 const SLOW_SPEED := 0.5 # ...down to this speed scale at 0
 
 class Ticket:

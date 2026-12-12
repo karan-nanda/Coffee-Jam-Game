@@ -19,7 +19,7 @@ func _init() -> void:
 	g.start()
 	g.tick(0.1)
 	var t0 = g.tickets[0]
-	assert(t0.caffeine >= 10 and t0.caffeine <= 50, "each ticket rolls caffeine")
+	assert(t0.caffeine >= g.CAFFEINE_GAIN[0] and t0.caffeine <= g.CAFFEINE_GAIN[1], "each ticket rolls caffeine")
 	g.tick(20.0)
 	var before: float = g.caffeine
 	assert(before < g.CAFFEINE_MAX, "caffeine drains")
