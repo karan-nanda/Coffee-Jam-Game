@@ -43,7 +43,8 @@ Read them in code with `Input.is_action_pressed("move_up")` and `Input.is_action
 Tickets, score, clock and stars live in the global script `Game` ([ui/game.gd](ui/game.gd)), which every scene can reach.
 
 - **Pickup window (Sameer):** call `Game.serve("latte", perfect)` when a cup is handed over. Drink names are `"espresso"`, `"latte"` and `"double"`. `perfect` is true when every part was still green. It returns `false` if no ticket wants that drink, so the window refuses the cup.
-- **Sounds (Shoeb):** connect to the signals: `Game.ticket_added`, `Game.ticket_expired`, `Game.drink_served(ticket, points, perfect)` and `Game.rush_over(score, stars)`.
+- **Sounds:** `Sound` ([ui/sound.gd](ui/sound.gd)) already plays the music, button clicks, and the order, angry-customer, good-serve, bad-serve and results sounds.
+- **Station sounds (Sameer):** call `Sound.play("grinder")`, `"steam"`, `"pour"`, `"bin"` or `"freshness"`. It returns the player, so stop a long sound early with `var s := Sound.play("steam")` then `s.stop()`.
 - **Tuning:** every number (rush length, ticket timer, prices, star scores) is a constant at the top of `ui/game.gd`.
 
 Game flow: `ui/title.tscn` → Play → `main.tscn` (the level, with the HUD on top) → `ui/results.tscn` after 3 minutes.

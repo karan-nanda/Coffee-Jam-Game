@@ -9,7 +9,10 @@ func _init() -> void:
 	assert(g.tickets.size() == 1, "first ticket arrives at once")
 	var drink: String = g.tickets[0].drink
 	var wrong: String = "latte" if drink != "latte" else "espresso"
+	var refused := [""]
+	g.drink_refused.connect(func(d): refused[0] = d)
 	assert(not g.serve(wrong, true), "wrong drink refused")
+	assert(refused[0] == wrong, "refusal is signalled for the bad-serve sound")
 	assert(g.serve(drink, true), "right drink accepted")
 	assert(g.score == g.DRINKS[drink] + 100, "price + perfect bonus")
 

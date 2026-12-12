@@ -6,6 +6,7 @@ extends Node
 signal ticket_added(ticket: Ticket)
 signal ticket_expired(ticket: Ticket)
 signal drink_served(ticket: Ticket, points: int, perfect: bool)
+signal drink_refused(drink: String)
 signal rush_over(score: int, stars: int)
 
 # Tuning: Corner Cafe numbers from the design doc.
@@ -77,6 +78,7 @@ func serve(drink: String, perfect: bool) -> bool:
 			score += points
 			drink_served.emit(t, points, perfect)
 			return true
+	drink_refused.emit(drink)
 	return false
 
 
