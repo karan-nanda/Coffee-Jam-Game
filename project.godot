@@ -11,8 +11,12 @@ config_version=5
 [application]
 
 config/name="Coffee Jam Game"
-run/main_scene="res://main.tscn"
+run/main_scene="res://ui/title.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[autoload]
+
+Game="*res://ui/game.gd"
 
 [display]
 
@@ -57,3 +61,8 @@ interact={
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+
+[gui]
+
+theme/custom="res://ui/cozy_theme.tres"

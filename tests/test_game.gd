@@ -1,0 +1,33 @@
+extends SceneTree
+## Run: godot --headless --path . --script tests/test_game.gd
+
+
+func _init() -> void:
+	var g = load("res://ui/game.gd").new()
+	g.start()
+	g.tick(0.1)
+	assert(g.tickets.size() == 1, "first ticket arrives at once")
+	var drink: String = g.tickets[0].drink
+	var wrong: String = "latte" if drink != "latte" else "espresso"
+	assert(not g.serve(wrong, true), "wrong drink refused")
+	assert(g.serve(drink, true), "right drink accepted")
+	assert(g.score == g.DRINKS[drink] + 100, "price + perfect bonus")
+
+	g.start()
+	for i in 60:
+		g.tick(1.0)
+	assert(g.tickets.size() == 3, "never more than 3 tickets")
+	assert(g.score < 0, "expired tickets cost points")
+
+	g.start()
+	g.score = 600
+	assert(g.stars() == 2, "550 = 2 stars")
+	var ended := [false]
+	g.rush_over.connect(func(_s, _st): ended[0] = true)
+	g.tick(181.0)
+	assert(ended[0] and not g.running, "rush ends after 3 minutes")
+	assert(not g.serve("latte", false), "no serving after the rush")
+
+	g.free()
+	print("all game tests passed")
+	quit()
