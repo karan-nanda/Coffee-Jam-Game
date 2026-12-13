@@ -143,6 +143,10 @@ func make_recipes() -> Control:
 		head.add_theme_constant_override("separation", 20)
 		head.add_child(key(r[0], 26, Vector2(64, 48)))
 		head.add_child(text(r[1], 34))
+		var pts: int = Game.DRINKS[r[1].to_lower()]
+		var worth := text("%d pts, %d if perfect" % [pts, pts + Game.PERFECT_BONUS], 26)
+		worth.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		head.add_child(worth)
 		list.add_child(head)
 		var steps := HBoxContainer.new()
 		steps.add_theme_constant_override("separation", 28)

@@ -36,6 +36,26 @@ func _ready() -> void:
 		if i >= stars:
 			mug.modulate = Color(1, 1, 1, 0.25)
 		mugs.add_child(mug)
+	var stats: Dictionary = Game.get_meta("breakdown", {})
+	if not stats.is_empty():
+		var rows := GridContainer.new()
+		rows.columns = 2
+		rows.add_theme_constant_override("h_separation", 60)
+		box.add_child(rows)
+		var lines := []
+		for drink in Game.DRINKS:
+			var d: Array = stats.drinks.get(drink, [0, 0])
+			lines.append(["%s x%d" % [drink.capitalize(), d[0]], "+%d" % d[1]])
+		lines.append(["Perfect bonus x%d" % stats.perfect, "+%d" % (stats.perfect * Game.PERFECT_BONUS)])
+		lines.append(["Combo bonus", "+%d" % stats.combo])
+		lines.append(["Missed orders x%d" % stats.missed, "-%d" % (stats.missed * Game.EXPIRE_PENALTY)])
+		for line in lines:
+			for k in 2:
+				var cell := Label.new()
+				cell.text = line[k]
+				cell.add_theme_font_size_override("font_size", 28)
+				cell.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if k == 1 else HORIZONTAL_ALIGNMENT_LEFT
+				rows.add_child(cell)
 	var retry := Button.new()
 	retry.text = "Retry"
 	retry.pressed.connect(func(): get_tree().change_scene_to_file("res://main.tscn"))

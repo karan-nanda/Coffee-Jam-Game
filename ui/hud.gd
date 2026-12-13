@@ -191,7 +191,7 @@ func _make_card(drink_name: String, caffeine: int) -> PanelContainer:
 	drink.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(drink)
 	var buzz := Label.new() # what drinking this order would give the barista instead
-	buzz.text = "+%d caffeine" % caffeine
+	buzz.text = "%d pts  +%d caffeine" % [Game.DRINKS[drink_name], caffeine]
 	buzz.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	buzz.add_theme_font_size_override("font_size", 16)
 	buzz.add_theme_color_override("font_color", COFFEE)

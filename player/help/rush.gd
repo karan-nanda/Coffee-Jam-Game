@@ -8,6 +8,7 @@ const STEP := 0.25
 const MAX_MULT := 2.0
 
 var combo := 0
+var stats := {}
 var in_wave := false
 var combo_label := Label.new()
 var banner := Label.new()
@@ -33,8 +34,10 @@ func _ready() -> void:
 	banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	banner.hide()
 	add_child(banner)
+	stats = {"drinks": {}, "perfect": 0, "combo": 0, "missed": 0}
+	Game.set_meta("breakdown", stats)
 	Game.drink_served.connect(served)
-	Game.ticket_expired.connect(func(_t): reset())
+	Game.ticket_expired.connect(missed)
 	Game.drink_refused.connect(func(_d): reset())
 	refresh()
 
@@ -51,12 +54,23 @@ func multiplier() -> float:
 	return minf(1.0 + STEP * maxf(combo - 1, 0), MAX_MULT)
 
 
-func served(_ticket, points: int, perfect: bool) -> void:
+func missed(_ticket) -> void:
+	stats.missed += 1
+	reset()
+
+
+func served(ticket, points: int, perfect: bool) -> void:
+	var d: Array = stats.drinks.get(ticket.drink, [0, 0])
+	stats.drinks[ticket.drink] = [d[0] + 1, d[1] + Game.DRINKS[ticket.drink]]
+	if perfect:
+		stats.perfect += 1
 	if not perfect:
 		reset()
 		return
 	combo += 1
-	Game.score += roundi(points * (multiplier() - 1.0))
+	var bonus := roundi(points * (multiplier() - 1.0))
+	Game.score += bonus
+	stats.combo += bonus
 	refresh()
 
 
