@@ -572,7 +572,7 @@ animations = [{
 "texture": ExtResource("141_7j6p3")
 }],
 "loop": true,
-"name": &"new_animation",
+"name": &"Frames Background",
 "speed": 10.0
 }]
 
@@ -589,8 +589,8 @@ script = ExtResource("1_yg3dc")
 position = Vector2(-120, 0)
 scale = Vector2(1.08, 1.08)
 sprite_frames = SubResource("SpriteFrames_qq87f")
-animation = &"new_animation"
-autoplay = "new_animation"
+animation = &"Frames Background"
+autoplay = "Frames Background"
 frame_progress = 0.458739
 centered = false
 
