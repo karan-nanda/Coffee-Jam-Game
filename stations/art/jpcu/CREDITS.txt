@@ -1,0 +1,8 @@
+Isometric Kitchen Sprites by JP Cummins (jpcu)
+https://jpcu.itch.io/isometric-kitchen-sprites
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Changes: pieces were scaled down to pixel size, limited to a small palette,
+given dark outlines, and the counters were made shorter. glass_case.png is a
+counter made see-through, with light edges added.

@@ -1,7 +1,514 @@
-[gd_scene load_steps=2 format=3 uid="uid://ekuwgmbod8j4"]
+[gd_scene load_steps=57 format=4 uid="uid://ekuwgmbod8j4"]
 
-[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://b8ng14em831nv" path="res://player/barista.tscn" id="barista"]
+[ext_resource type="PackedScene" uid="uid://cuivaoqwbqh4f" path="res://stations/bin.tscn" id="bin"]
+[ext_resource type="PackedScene" path="res://stations/seating/cafe_chair_a.tscn" id="cafe_chair_a"]
+[ext_resource type="PackedScene" path="res://stations/seating/cafe_chair_d.tscn" id="cafe_chair_d"]
+[ext_resource type="PackedScene" path="res://stations/seating/cafe_table.tscn" id="cafe_table"]
+[ext_resource type="PackedScene" path="res://stations/seating/cafe_table_square.tscn" id="cafe_table_square"]
+[ext_resource type="PackedScene" path="res://stations/counters/coffee_maker.tscn" id="coffee_maker"]
+[ext_resource type="PackedScene" path="res://stations/decor/coffee_sacks.tscn" id="coffee_sacks"]
+[ext_resource type="PackedScene" path="res://stations/counters/counter.tscn" id="counter"]
+[ext_resource type="PackedScene" path="res://stations/counters/counter_crock.tscn" id="counter_crock"]
+[ext_resource type="PackedScene" path="res://stations/counters/counter_door.tscn" id="counter_door"]
+[ext_resource type="PackedScene" path="res://stations/counters/counter_drawers.tscn" id="counter_drawers"]
+[ext_resource type="PackedScene" path="res://stations/counters/counter_side.tscn" id="counter_side"]
+[ext_resource type="PackedScene" path="res://stations/counters/counter_sink.tscn" id="counter_sink"]
+[ext_resource type="Texture2D" uid="uid://ssqsgkuf30xa" path="res://art/cozy/decor/candle.png" id="cozy_candle"]
+[ext_resource type="Texture2D" uid="uid://d38i7opwb2ay0" path="res://art/cozy/counter/crate_small.png" id="cozy_crate_small"]
+[ext_resource type="Texture2D" uid="uid://dfclg08yx4mh7" path="res://art/cozy/decor/flower_pot.png" id="cozy_flower_pot"]
+[ext_resource type="Texture2D" uid="uid://dghw7c0r3tavc" path="res://art/cozy/decor/frame_small.png" id="cozy_frame_small"]
+[ext_resource type="Texture2D" uid="uid://caqe5qule120j" path="res://art/cozy/decor/frame_wide.png" id="cozy_frame_wide"]
+[ext_resource type="Texture2D" uid="uid://ce524cvacee8f" path="res://stations/art/jpcu/fruit_bowl.png" id="cozy_fruit_bowl"]
+[ext_resource type="Texture2D" uid="uid://7l5wiobfnjmr" path="res://art/cozy/counter/jar_1.png" id="cozy_jar_1"]
+[ext_resource type="Texture2D" uid="uid://cqq7aljbaegaw" path="res://art/cozy/counter/jar_2.png" id="cozy_jar_2"]
+[ext_resource type="Texture2D" uid="uid://cnu640aluxiy4" path="res://art/cozy/counter/jar_3.png" id="cozy_jar_3"]
+[ext_resource type="Texture2D" uid="uid://bym4mau1npvv7" path="res://art/cozy/food/muffin.png" id="cozy_muffin"]
+[ext_resource type="Texture2D" uid="uid://1fw4l0v88wvg" path="res://art/cozy/cups/mug_green.png" id="cozy_mug_green"]
+[ext_resource type="Texture2D" uid="uid://dy1rhfyn8ufy5" path="res://art/cozy/cups/mug_purple.png" id="cozy_mug_purple"]
+[ext_resource type="Texture2D" uid="uid://c5ycqs0pf25qp" path="res://art/cozy/decor/plant_flowers.png" id="cozy_plant_flowers"]
+[ext_resource type="Texture2D" uid="uid://bilcli5ua5nfx" path="res://art/cozy/decor/plant_small.png" id="cozy_plant_small"]
+[ext_resource type="Texture2D" uid="uid://0t5um8jk0u0j" path="res://art/cozy/cups/teapot.png" id="cozy_teapot"]
+[ext_resource type="Texture2D" uid="uid://cuk1rfdluadhl" path="res://art/cozy/decor/wall_clock.png" id="cozy_wall_clock"]
+[ext_resource type="PackedScene" path="res://stations/cup_counter.tscn" id="cup_counter"]
+[ext_resource type="Script" path="res://player/customers/customers.gd" id="customers"]
+[ext_resource type="PackedScene" path="res://stations/seating/egg_chair.tscn" id="egg_chair"]
+[ext_resource type="PackedScene" uid="uid://hp3swmyg1j4j" path="res://stations/espresso_machine.tscn" id="espresso_machine"]
+[ext_resource type="Texture2D" uid="uid://dgcnxysmrney0" path="res://stations/art/krutik/floor_cafe_oak.png" id="floor_cafe_oak"]
+[ext_resource type="Texture2D" uid="uid://blutvndj1sl8v" path="res://stations/art/krutik/floor_kitchen_quarry_tile.png" id="floor_tile"]
+[ext_resource type="PackedScene" path="res://stations/counters/food_display_drinks.tscn" id="food_display_drinks"]
+[ext_resource type="PackedScene" path="res://stations/counters/food_display_pies.tscn" id="food_display_pies"]
+[ext_resource type="PackedScene" path="res://stations/counters/food_display_sandwiches.tscn" id="food_display_sandwiches"]
+[ext_resource type="PackedScene" path="res://stations/grinder.tscn" id="grinder"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://stations/decor/lamp.tscn" id="lamp"]
+[ext_resource type="PackedScene" path="res://stations/pickup_window.tscn" id="pickup_window"]
+[ext_resource type="PackedScene" path="res://stations/decor/plant_stand.tscn" id="plant_stand"]
+[ext_resource type="PackedScene" path="res://stations/seating/side_table.tscn" id="side_table"]
+[ext_resource type="PackedScene" path="res://stations/steam_wand.tscn" id="steam_wand"]
+[ext_resource type="PackedScene" path="res://stations/seating/stool.tscn" id="stool"]
+[ext_resource type="Texture2D" uid="uid://chntiaj4vc8jp" path="res://stations/art/krutik/wall_hanging_plant_shelf_left.png" id="wall_hanging_plant_shelf_left"]
+[ext_resource type="Texture2D" uid="uid://dsngkcm2ifx1x" path="res://stations/art/krutik/wall_hanging_plant_shelf_right.png" id="wall_hanging_plant_shelf_right"]
+[ext_resource type="Texture2D" uid="uid://bmaur3gfo5ja8" path="res://stations/art/krutik/wall_neon_cup_sign_left.png" id="wall_neon_cup_sign_left"]
+[ext_resource type="Texture2D" uid="uid://6h1a7ohoc5fr" path="res://stations/art/krutik/wall_pass_doors_left.png" id="wall_pass_doors_left"]
+[ext_resource type="Texture2D" uid="uid://hdj3e6o5qbki" path="res://stations/art/krutik/wall_plain_left.png" id="wall_plain_left"]
+[ext_resource type="Texture2D" uid="uid://b0huetnqk8fay" path="res://stations/art/krutik/wall_plain_right.png" id="wall_plain_right"]
+
+[sub_resource type="TileSetAtlasSource" id="FloorSource"]
+texture = ExtResource("floor_cafe_oak")
+margins = Vector2i(0, 32)
+texture_region_size = Vector2i(64, 32)
+0:0/0 = 0
+0:0/0/modulate = Color(0.64, 0.45, 0.34, 1)
+
+[sub_resource type="TileSetAtlasSource" id="BarFloorSource"]
+texture = ExtResource("floor_tile")
+margins = Vector2i(0, 32)
+texture_region_size = Vector2i(64, 32)
+0:0/0 = 0
+0:0/0/modulate = Color(1, 1.25, 1.25, 1)
+
+[sub_resource type="TileSet" id="FloorTiles"]
+tile_shape = 1
+tile_layout = 5
+tile_size = Vector2i(64, 32)
+sources/0 = SubResource("FloorSource")
+sources/1 = SubResource("BarFloorSource")
 
 [node name="Main" type="Node2D"]
+y_sort_enabled = true
 
-[node name="HUD" parent="." instance=ExtResource("1")]
+[node name="Background" type="ColorRect" parent="."]
+z_index = -3
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.16, 0.12, 0.11, 1)
+metadata/_edit_lock_ = true
+
+[node name="Floor" type="TileMapLayer" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(512, 140)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAAAAQAAAAAAAAABAAEAAQAAAAAAAAABAAIAAQAAAAAAAAABAAMAAQAAAAAAAAABAAQAAQAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAACAAAAAQAAAAAAAAACAAEAAQAAAAAAAAACAAIAAQAAAAAAAAACAAMAAQAAAAAAAAACAAQAAQAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAADAAAAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAADAAMAAQAAAAAAAAADAAQAAQAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAAAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAAEAAMAAQAAAAAAAAAEAAQAAQAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAAAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAQAAQAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAA=")
+tile_set = SubResource("FloorTiles")
+metadata/_edit_lock_ = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="Edge" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(576, 140, 1216, 460, 704, 716, 64, 396)
+
+[node name="WallLeft1" type="Sprite2D" parent="Walls"]
+z_index = -1
+texture_filter = 1
+position = Vector2(512, 172)
+scale = Vector2(2, 2)
+texture = ExtResource("wall_plain_left")
+offset = Vector2(0, -34)
+
+[node name="WallLeft2" type="Sprite2D" parent="Walls"]
+z_index = -1
+texture_filter = 1
+position = Vector2(384, 236)
+scale = Vector2(2, 2)
+texture = ExtResource("wall_hanging_plant_shelf_left")
+offset = Vector2(0, -34)
+
+[node name="WallLeft3" type="Sprite2D" parent="Walls"]
+z_index = -1
+texture_filter = 1
+position = Vector2(256, 300)
+scale = Vector2(2, 2)
+texture = ExtResource("wall_neon_cup_sign_left")
+offset = Vector2(0, -34)
+
+[node name="EntranceDoor" type="Sprite2D" parent="Walls"]
+z_index = -1
+texture_filter = 1
+position = Vector2(128, 364)
+scale = Vector2(2, 2)
+texture = ExtResource("wall_pass_doors_left")
+offset = Vector2(0, -34)
+
+[node name="WallRight1" type="Sprite2D" parent="Walls"]
+z_index = -1
+texture_filter = 1
+position = Vector2(640, 172)
+scale = Vector2(2, 2)
+texture = ExtResource("wall_plain_right")
+offset = Vector2(0, -34)
+
+[node name="WallRight2" type="Sprite2D" parent="Walls"]
+z_index = -1
+texture_filter = 1
+position = Vector2(768, 236)
+scale = Vector2(2, 2)
+texture = ExtResource("wall_plain_right")
+offset = Vector2(0, -34)
+
+[node name="WallRight3" type="Sprite2D" parent="Walls"]
+z_index = -1
+texture_filter = 1
+position = Vector2(896, 300)
+scale = Vector2(2, 2)
+texture = ExtResource("wall_plain_right")
+offset = Vector2(0, -34)
+
+[node name="WallRight4" type="Sprite2D" parent="Walls"]
+z_index = -1
+texture_filter = 1
+position = Vector2(1024, 364)
+scale = Vector2(2, 2)
+texture = ExtResource("wall_hanging_plant_shelf_right")
+offset = Vector2(0, -34)
+
+[node name="WallRight5" type="Sprite2D" parent="Walls"]
+z_index = -1
+texture_filter = 1
+position = Vector2(1152, 428)
+scale = Vector2(2, 2)
+texture = ExtResource("wall_plain_right")
+offset = Vector2(0, -34)
+
+[node name="CoffeeSacks" parent="." instance=ExtResource("coffee_sacks")]
+position = Vector2(576, 172)
+
+[node name="BackBar1" parent="." instance=ExtResource("counter_sink")]
+position = Vector2(704, 236)
+
+[node name="Grinder" parent="." instance=ExtResource("grinder")]
+position = Vector2(640, 204)
+
+[node name="EspressoMachine" parent="." instance=ExtResource("espresso_machine")]
+position = Vector2(768, 268)
+
+[node name="BackBar2" parent="." instance=ExtResource("coffee_maker")]
+position = Vector2(832, 300)
+
+[node name="BackBar3" parent="." instance=ExtResource("counter_drawers")]
+position = Vector2(896, 332)
+
+[node name="Plant1" parent="." instance=ExtResource("plant_stand")]
+position = Vector2(960, 364)
+
+[node name="IslandBack1" parent="." instance=ExtResource("counter_door")]
+position = Vector2(557, 303)
+
+[node name="IslandBack2" parent="." instance=ExtResource("counter_door")]
+position = Vector2(621, 335)
+
+[node name="IslandBack3" parent="." instance=ExtResource("counter_door")]
+position = Vector2(685, 367)
+
+[node name="IslandFront1" parent="." instance=ExtResource("counter_drawers")]
+position = Vector2(512, 326)
+
+[node name="SteamWand" parent="." instance=ExtResource("steam_wand")]
+position = Vector2(576, 358)
+
+[node name="IslandFront2" parent="." instance=ExtResource("counter_crock")]
+position = Vector2(640, 390)
+
+[node name="Bin" parent="." instance=ExtResource("bin")]
+position = Vector2(320, 300)
+
+[node name="BarSide1" parent="." instance=ExtResource("counter_side")]
+position = Vector2(896, 396)
+
+[node name="CupCounter" parent="." instance=ExtResource("cup_counter")]
+position = Vector2(832, 428)
+
+[node name="BarSide2" parent="." instance=ExtResource("counter_side")]
+position = Vector2(768, 460)
+
+[node name="Plant2" parent="." instance=ExtResource("plant_stand")]
+position = Vector2(704, 492)
+
+[node name="FoodDisplay3" parent="." instance=ExtResource("food_display_drinks")]
+position = Vector2(256, 332)
+
+[node name="FoodDisplay1" parent="." instance=ExtResource("food_display_pies")]
+position = Vector2(320, 364)
+
+[node name="FoodDisplay2" parent="." instance=ExtResource("food_display_sandwiches")]
+position = Vector2(384, 396)
+
+[node name="BarFront4" parent="." instance=ExtResource("counter")]
+position = Vector2(448, 428)
+
+[node name="PickupWindow" parent="." instance=ExtResource("pickup_window")]
+position = Vector2(512, 460)
+
+[node name="BarFront5" parent="." instance=ExtResource("counter_crock")]
+position = Vector2(576, 492)
+
+[node name="BarFront6" parent="." instance=ExtResource("counter")]
+position = Vector2(640, 524)
+
+[node name="Stool1" parent="." instance=ExtResource("stool")]
+position = Vector2(950, 423)
+
+[node name="Stool2" parent="." instance=ExtResource("stool")]
+position = Vector2(886, 455)
+
+[node name="Stool3" parent="." instance=ExtResource("stool")]
+position = Vector2(822, 487)
+
+[node name="EggChair1" parent="." instance=ExtResource("egg_chair")]
+position = Vector2(1075, 422)
+
+[node name="EggChair2" parent="." instance=ExtResource("egg_chair")]
+position = Vector2(1158, 463)
+
+[node name="SideTable" parent="." instance=ExtResource("side_table")]
+position = Vector2(1110, 446)
+
+[node name="Lamp1" parent="." instance=ExtResource("lamp")]
+position = Vector2(1024, 396)
+
+[node name="Table1" parent="." instance=ExtResource("cafe_table")]
+position = Vector2(1027, 519)
+
+[node name="Chair1A" parent="." instance=ExtResource("cafe_chair_a")]
+position = Vector2(1067, 499)
+
+[node name="Chair1B" parent="." instance=ExtResource("cafe_chair_d")]
+position = Vector2(988, 539)
+
+[node name="Table2" parent="." instance=ExtResource("cafe_table")]
+position = Vector2(906, 580)
+
+[node name="Chair2A" parent="." instance=ExtResource("cafe_chair_a")]
+position = Vector2(945, 560)
+
+[node name="Chair2B" parent="." instance=ExtResource("cafe_chair_d")]
+position = Vector2(866, 600)
+
+[node name="Table3" parent="." instance=ExtResource("cafe_table")]
+position = Vector2(784, 641)
+
+[node name="Chair3A" parent="." instance=ExtResource("cafe_chair_a")]
+position = Vector2(824, 621)
+
+[node name="Chair3B" parent="." instance=ExtResource("cafe_chair_d")]
+position = Vector2(744, 661)
+
+[node name="Table4" parent="." instance=ExtResource("cafe_table_square")]
+position = Vector2(742, 569)
+
+[node name="Chair4A" parent="." instance=ExtResource("cafe_chair_a")]
+position = Vector2(782, 549)
+
+[node name="Chair4B" parent="." instance=ExtResource("cafe_chair_d")]
+position = Vector2(703, 589)
+
+[node name="Plant3" parent="." instance=ExtResource("plant_stand")]
+position = Vector2(704, 684)
+
+[node name="Barista" parent="." instance=ExtResource("barista")]
+position = Vector2(768, 345)
+
+[node name="WallDecor" type="Node2D" parent="."]
+
+[node name="Clock" type="Sprite2D" parent="WallDecor"]
+z_index = -1
+texture_filter = 1
+position = Vector2(908.8, 196.4)
+rotation = 0.463648
+scale = Vector2(2.23607, 2)
+skew = -0.463648
+texture = ExtResource("cozy_wall_clock")
+
+[node name="FrameWide" type="Sprite2D" parent="WallDecor"]
+z_index = -1
+texture_filter = 1
+position = Vector2(1100.8, 310.4)
+rotation = 0.463648
+scale = Vector2(2.23607, 2)
+skew = -0.463648
+texture = ExtResource("cozy_frame_wide")
+
+[node name="FrameSmall1" type="Sprite2D" parent="WallDecor"]
+z_index = -1
+texture_filter = 1
+position = Vector2(1171.2, 345.6)
+rotation = 0.463648
+scale = Vector2(2.23607, 2)
+skew = -0.463648
+texture = ExtResource("cozy_frame_small")
+
+[node name="FrameSmall2" type="Sprite2D" parent="WallDecor"]
+z_index = -1
+texture_filter = 1
+position = Vector2(512, 80)
+rotation = -0.463648
+scale = Vector2(2.23607, 2)
+skew = 0.463648
+texture = ExtResource("cozy_frame_small")
+
+[node name="Decor" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Teapot" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(448, 430)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_teapot")
+offset = Vector2(0, -24.5)
+
+[node name="Jar1" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(870, 334)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_jar_1")
+offset = Vector2(0, -29.5)
+
+[node name="Jar2" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(888, 334)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_jar_2")
+offset = Vector2(0, -25)
+
+[node name="Jar3" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(906, 334)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_jar_3")
+offset = Vector2(0, -20.5)
+
+[node name="Mugs1" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(547, 305)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_mug_green")
+offset = Vector2(0, -26)
+
+[node name="Mugs2" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(571, 305)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_mug_purple")
+offset = Vector2(0, -20)
+
+[node name="Crate" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(512, 328)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_crate_small")
+offset = Vector2(0, -25)
+
+[node name="PlantSmall" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(685, 369)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_plant_small")
+offset = Vector2(0, -24.5)
+
+[node name="Flowers" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(670, 526)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_plant_flowers")
+offset = Vector2(0, -26)
+
+[node name="Muffin1" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(620, 526)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_muffin")
+offset = Vector2(0, -28.5)
+
+[node name="Muffin2" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(642, 526)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_muffin")
+offset = Vector2(0, -23)
+
+[node name="FruitBowl" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(896, 398)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_fruit_bowl")
+offset = Vector2(0, -28.5)
+
+[node name="Mug" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(782, 462)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_mug_purple")
+offset = Vector2(0, -27)
+
+[node name="Candle" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(1110, 448)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_candle")
+offset = Vector2(0, -23.5)
+
+[node name="Mug2" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(1017, 521)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_mug_green")
+offset = Vector2(0, -25.5)
+
+[node name="Muffin3" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(1039, 521)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_muffin")
+offset = Vector2(0, -25.5)
+
+[node name="TableFlowers" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(906, 582)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_flower_pot")
+offset = Vector2(0, -27)
+
+[node name="Mug3" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(792, 643)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_mug_purple")
+offset = Vector2(0, -25.5)
+
+[node name="TablePlant" type="Sprite2D" parent="Decor"]
+texture_filter = 1
+position = Vector2(742, 571)
+scale = Vector2(2, 2)
+texture = ExtResource("cozy_plant_small")
+offset = Vector2(0, -30.5)
+
+[node name="Queue" type="Node2D" parent="."]
+
+[node name="Spot1" type="Marker2D" parent="Queue"]
+position = Vector2(435, 498)
+
+[node name="Spot2" type="Marker2D" parent="Queue"]
+position = Vector2(371, 466)
+
+[node name="Spot3" type="Marker2D" parent="Queue"]
+position = Vector2(307, 434)
+
+[node name="Spot4" type="Marker2D" parent="Queue"]
+position = Vector2(243, 402)
+
+[node name="Entrance" type="Marker2D" parent="Queue"]
+position = Vector2(160, 380)
+
+[node name="Exit" type="Marker2D" parent="Queue"]
+position = Vector2(128, 396)
+
+[node name="Customers" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("customers")
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

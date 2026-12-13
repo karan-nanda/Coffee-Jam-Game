@@ -1,0 +1,64 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://stations/art/jpcu/counter_plain.png" id="counter"]
+[ext_resource type="Texture2D" path="res://stations/art/jpcu/glass_case.png" id="glass"]
+[ext_resource type="Texture2D" path="res://art/cozy/cups/glass_juice.png" id="glass_juice"]
+[ext_resource type="Texture2D" path="res://art/cozy/cups/glass_milk.png" id="glass_milk"]
+[ext_resource type="Texture2D" path="res://art/cozy/food/muffin.png" id="muffin"]
+[ext_resource type="Texture2D" path="res://art/cozy/food/pie.png" id="pie"]
+
+[node name="FoodDisplayDrinks" type="StaticBody2D"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, -29, 58, 0, 0, 29, -58, 0)
+
+[node name="Counter" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("counter")
+offset = Vector2(0, -8)
+
+[node name="Food" type="Node2D" parent="."]
+position = Vector2(0, -40)
+
+[node name="Food1" type="Sprite2D" parent="Food"]
+texture_filter = 1
+position = Vector2(-4, -16)
+scale = Vector2(3, 3)
+texture = ExtResource("glass_juice")
+offset = Vector2(0, -4.5)
+
+[node name="Food2" type="Sprite2D" parent="Food"]
+texture_filter = 1
+position = Vector2(14, -7)
+scale = Vector2(3, 3)
+texture = ExtResource("glass_milk")
+offset = Vector2(0, -4.5)
+
+[node name="Food3" type="Sprite2D" parent="Food"]
+texture_filter = 1
+position = Vector2(32, 2)
+scale = Vector2(3, 3)
+texture = ExtResource("glass_juice")
+offset = Vector2(0, -4.5)
+
+[node name="Food4" type="Sprite2D" parent="Food"]
+texture_filter = 1
+position = Vector2(-27, -1)
+scale = Vector2(3, 3)
+texture = ExtResource("pie")
+offset = Vector2(0, -3.5)
+
+[node name="Food5" type="Sprite2D" parent="Food"]
+texture_filter = 1
+position = Vector2(1, 13)
+scale = Vector2(3, 3)
+texture = ExtResource("muffin")
+offset = Vector2(0, -3.5)
+
+[node name="Glass" type="Sprite2D" parent="."]
+modulate = Color(0.75, 0.95, 1.1, 1)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("glass")
+offset = Vector2(0, -27)

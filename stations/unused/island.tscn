@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://stations/art/krutik/prep_table.png" id="prep_table"]
+[ext_resource type="Texture2D" path="res://stations/art/krutik/utensil_crock.png" id="utensil_crock"]
+
+[node name="Island" type="StaticBody2D"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-24, -48, 96, 12, 24, 48, -96, -12)
+
+[node name="TableBackLeft" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-14, -26)
+scale = Vector2(2, 2)
+texture = ExtResource("prep_table")
+offset = Vector2(0, -16)
+
+[node name="TableBackRight" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(50, 6)
+scale = Vector2(2, 2)
+texture = ExtResource("prep_table")
+offset = Vector2(0, -16)
+
+[node name="TableFrontLeft" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-50, -6)
+scale = Vector2(2, 2)
+texture = ExtResource("prep_table")
+offset = Vector2(0, -16)
+
+[node name="TableFrontRight" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(14, 26)
+scale = Vector2(2, 2)
+texture = ExtResource("prep_table")
+offset = Vector2(0, -16)
+
+[node name="Crock" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(14, -24)
+scale = Vector2(2, 2)
+texture = ExtResource("utensil_crock")
+offset = Vector2(0, -16)

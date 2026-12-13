@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://stations/art/jpcu/counter_plain.png" id="counter_plain"]
+[ext_resource type="Texture2D" path="res://stations/art/krutik/utensil_crock.png" id="utensil_crock"]
+
+[node name="CounterCrock" type="StaticBody2D"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, -29, 58, 0, 0, 29, -58, 0)
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("counter_plain")
+offset = Vector2(0, -8)
+
+[node name="Crock" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -38)
+scale = Vector2(2, 2)
+texture = ExtResource("utensil_crock")
+offset = Vector2(0, -22)

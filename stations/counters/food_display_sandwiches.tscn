@@ -1,0 +1,56 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://stations/art/jpcu/counter_plain.png" id="counter"]
+[ext_resource type="Texture2D" path="res://stations/art/jpcu/glass_case.png" id="glass"]
+[ext_resource type="Texture2D" path="res://art/cozy/food/sandwich_1.png" id="sandwich_1"]
+[ext_resource type="Texture2D" path="res://art/cozy/food/sandwich_2.png" id="sandwich_2"]
+[ext_resource type="Texture2D" path="res://art/cozy/food/sandwich_3.png" id="sandwich_3"]
+
+[node name="FoodDisplaySandwiches" type="StaticBody2D"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, -29, 58, 0, 0, 29, -58, 0)
+
+[node name="Counter" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("counter")
+offset = Vector2(0, -8)
+
+[node name="Food" type="Node2D" parent="."]
+position = Vector2(0, -40)
+
+[node name="Food1" type="Sprite2D" parent="Food"]
+texture_filter = 1
+position = Vector2(0, -14)
+scale = Vector2(3, 3)
+texture = ExtResource("sandwich_3")
+offset = Vector2(0, -2.5)
+
+[node name="Food2" type="Sprite2D" parent="Food"]
+texture_filter = 1
+position = Vector2(28, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("sandwich_1")
+offset = Vector2(0, -2.5)
+
+[node name="Food3" type="Sprite2D" parent="Food"]
+texture_filter = 1
+position = Vector2(-27, -1)
+scale = Vector2(3, 3)
+texture = ExtResource("sandwich_2")
+offset = Vector2(0, -2.5)
+
+[node name="Food4" type="Sprite2D" parent="Food"]
+texture_filter = 1
+position = Vector2(1, 13)
+scale = Vector2(3, 3)
+texture = ExtResource("sandwich_1")
+offset = Vector2(0, -2.5)
+
+[node name="Glass" type="Sprite2D" parent="."]
+modulate = Color(0.75, 0.95, 1.1, 1)
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("glass")
+offset = Vector2(0, -27)
