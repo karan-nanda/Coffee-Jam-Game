@@ -1,12 +1,12 @@
-[gd_scene load_steps=146 format=3 uid="uid://bd2kv85pgv3qu"]
+[gd_scene load_steps=149 format=3 uid="uid://bd2kv85pgv3qu"]
 
 [ext_resource type="Script" path="res://title_screen.gd" id="1_yg3dc"]
 [ext_resource type="Texture2D" uid="uid://cl0m0bcd263ie" path="res://art/coffeejamgif/coffee-jam1.png" id="2_ilk72"]
-[ext_resource type="Texture2D" uid="uid://bv7nnqrp4csqu" path="res://art/open_sign_normal.png" id="3_f8qhf"]
+[ext_resource type="Texture2D" uid="uid://bv7nnqrp4csqu" path="res://art/opensign/open_sign_normal.png" id="3_f8qhf"]
 [ext_resource type="Texture2D" uid="uid://b7jcrpooijfgn" path="res://art/coffeejamgif/coffee-jam2.png" id="3_v3b1l"]
 [ext_resource type="Texture2D" uid="uid://cqk7e6kodul7" path="res://art/coffeejamgif/coffee-jam3.png" id="4_7i55t"]
-[ext_resource type="Texture2D" uid="uid://yu472t8amll1" path="res://art/open_sign_pressed.png" id="4_jphjw"]
-[ext_resource type="Texture2D" uid="uid://bfhbngbjxdii5" path="res://art/open_sign_hover.png" id="5_owyac"]
+[ext_resource type="Texture2D" uid="uid://yu472t8amll1" path="res://art/opensign/open_sign_pressed.png" id="4_jphjw"]
+[ext_resource type="Texture2D" uid="uid://bfhbngbjxdii5" path="res://art/opensign/open_sign_hover.png" id="5_owyac"]
 [ext_resource type="Texture2D" uid="uid://c1noijbwof07v" path="res://art/coffeejamgif/coffee-jam4.png" id="5_qp050"]
 [ext_resource type="Texture2D" uid="uid://dfcc22b4jv0ft" path="res://art/coffeejamgif/coffee-jam5.png" id="6_yt6gg"]
 [ext_resource type="Texture2D" uid="uid://co7pkea4wx5ed" path="res://art/coffeejamgif/coffee-jam6.png" id="7_dyaqn"]
@@ -144,6 +144,9 @@
 [ext_resource type="Texture2D" uid="uid://3b7sr2rcg3hq" path="res://art/coffeejamgif/coffee-jam138.png" id="139_jvgwc"]
 [ext_resource type="Texture2D" uid="uid://wfbfbuwgrgqp" path="res://art/coffeejamgif/coffee-jam139.png" id="140_k06sc"]
 [ext_resource type="Texture2D" uid="uid://dgu7hdr3ugmvi" path="res://art/coffeejamgif/coffee-jam140.png" id="141_7j6p3"]
+[ext_resource type="Texture2D" uid="uid://c4wp3xol1ksng" path="res://art/closesign/exit_sign_normal.png" id="145_cnfb5"]
+[ext_resource type="Texture2D" uid="uid://dlf8iftfq6j1f" path="res://art/closesign/exit_sign_pressed.png" id="146_m2cxd"]
+[ext_resource type="Texture2D" uid="uid://oo3yaeqym3vm" path="res://art/closesign/exit_sign_hover.png" id="147_hofxq"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qq87f"]
 animations = [{
@@ -588,7 +591,7 @@ scale = Vector2(1.08, 1.08)
 sprite_frames = SubResource("SpriteFrames_qq87f")
 animation = &"new_animation"
 autoplay = "new_animation"
-frame_progress = 0.00977079
+frame_progress = 0.458739
 centered = false
 
 [node name="OpenButton" type="TextureButton" parent="."]
@@ -602,3 +605,13 @@ texture_pressed = ExtResource("4_jphjw")
 texture_hover = ExtResource("5_owyac")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="ExitButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1747.0
+offset_top = 994.0
+offset_right = 1905.0
+offset_bottom = 1071.0
+texture_normal = ExtResource("145_cnfb5")
+texture_pressed = ExtResource("146_m2cxd")
+texture_hover = ExtResource("147_hofxq")

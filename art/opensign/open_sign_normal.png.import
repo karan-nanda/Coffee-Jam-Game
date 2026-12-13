@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://yu472t8amll1"
-path="res://.godot/imported/open_sign_pressed.png-89d8f5a44391c7dd85f828d52b3b7022.ctex"
+uid="uid://bv7nnqrp4csqu"
+path="res://.godot/imported/open_sign_normal.png-09f5371cfe12c3b065c50eab8a5ee758.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/open_sign_pressed.png"
-dest_files=["res://.godot/imported/open_sign_pressed.png-89d8f5a44391c7dd85f828d52b3b7022.ctex"]
+source_file="res://art/opensign/open_sign_normal.png"
+dest_files=["res://.godot/imported/open_sign_normal.png-09f5371cfe12c3b065c50eab8a5ee758.ctex"]
 
 [params]
 
