@@ -18,6 +18,7 @@ var rail := HBoxContainer.new()
 var score_label := Label.new()
 var clock_label := Label.new()
 var cards := {} # Game.Ticket -> its card
+var order_number := 0
 var caffeine_card := PanelContainer.new()
 var beans: Array[TextureRect] = []
 
@@ -46,6 +47,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	rail.add_theme_constant_override("separation", 12 if cards.size() <= 6 else 12 - (cards.size() - 6) * 20)
 	for t in cards:
 		var fraction: float = t.time_left / Game.TICKET_TIME
 		var timer: ProgressBar = cards[t].get_node("Box/Timer")
@@ -147,6 +149,21 @@ func _bounce(node: Control) -> void:
 func _make_card(drink_name: String, caffeine: int) -> PanelContainer:
 	var card := PanelContainer.new()
 	card.custom_minimum_size = Vector2(150, 0)
+	var paper := StyleBoxFlat.new()
+	paper.bg_color = Color(0.99, 0.96, 0.89)
+	paper.border_color = COFFEE
+	paper.border_width_top = 10
+	paper.border_width_left = 2
+	paper.border_width_right = 2
+	paper.border_width_bottom = 2
+	paper.shadow_color = Color(0, 0, 0, 0.3)
+	paper.shadow_size = 4
+	paper.shadow_offset = Vector2(2, 3)
+	paper.set_content_margin_all(10)
+	paper.content_margin_top = 16
+	card.add_theme_stylebox_override("panel", paper)
+	card.rotation = randf_range(-0.05, 0.05)
+	order_number += 1
 	card.resized.connect(func(): card.pivot_offset = card.size / 2) # scale and shake around the middle
 	var box := VBoxContainer.new()
 	box.name = "Box"
@@ -162,6 +179,13 @@ func _make_card(drink_name: String, caffeine: int) -> PanelContainer:
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.custom_minimum_size = Vector2(40, 36) # 4x the 10x9 sprite
 		icons.add_child(icon)
+	var number := Label.new()
+	number.text = "Order #%d" % order_number
+	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	number.add_theme_font_size_override("font_size", 16)
+	number.add_theme_color_override("font_color", COFFEE)
+	box.add_child(number)
+	box.move_child(number, 0)
 	var drink := Label.new()
 	drink.text = drink_name.capitalize()
 	drink.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -180,4 +204,3 @@ func _make_card(drink_name: String, caffeine: int) -> PanelContainer:
 	timer.add_theme_stylebox_override("fill", StyleBoxFlat.new()) # own copy so each card's color is separate
 	box.add_child(timer)
 	return card
-

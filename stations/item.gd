@@ -3,8 +3,8 @@ extends Node2D
 
 enum Kind { GROUNDS, SHOT, MILK, CUP }
 
-const FRESH_TIME := 20.0
-const PERFECT_TIME := 10.0
+const FRESH_TIME := 15.0
+const PERFECT_TIME := 7.0
 const TEXTURES := {
 	Kind.GROUNDS: preload("res://art/cozy/counter/jar_4.png"),
 	Kind.SHOT: preload("res://art/cozy/cups/glass_mocha.png"),

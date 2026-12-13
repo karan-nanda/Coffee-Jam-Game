@@ -34,7 +34,7 @@ func _init() -> void:
 	g.start()
 	for i in 120:
 		g.tick(1.0)
-	assert(g.tickets.size() == 3, "never more than 3 tickets")
+	assert(g.tickets.size() > 3, "no cap on tickets")
 	assert(g.score < 0, "expired tickets cost points")
 
 	g.start()

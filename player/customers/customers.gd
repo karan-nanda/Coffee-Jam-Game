@@ -50,7 +50,7 @@ func _on_order(ticket: Game.Ticket) -> void:
 	c.fade_in()
 	waiting[ticket] = c
 	line.append(c)
-	var spot: Vector2 = spots[line.size() - 1].position
+	var spot := spot_at(line.size() - 1)
 	c.walk([tile(tile_i(spot), LANE_IN), spot])
 
 
@@ -59,8 +59,14 @@ func step_out(ticket: Game.Ticket) -> Customer:
 	waiting.erase(ticket)
 	line.erase(c)
 	for i in line.size():
-		line[i].walk([spots[i].position])
+		line[i].walk([spot_at(i)])
 	return c
+
+
+func spot_at(k: int) -> Vector2:
+	if k < spots.size():
+		return spots[k].position
+	return tile(minf(1.0 + (k - spots.size()) * 0.8, 7.0), 7.6)
 
 
 func _on_expired(ticket: Game.Ticket) -> void:

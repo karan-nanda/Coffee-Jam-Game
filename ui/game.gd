@@ -13,9 +13,9 @@ signal caffeine_gained(amount: int)
 
 # Tuning: Corner Cafe numbers from the design doc.
 const RUSH_TIME := 180.0
-const TICKET_TIME := 90.0
+const TICKET_TIME := 60.0
 const MAX_TICKETS := 3
-const SPAWN_GAP := 20.0 # ponytail: fixed gap between orders, not in the doc; tune in playtests
+const SPAWN_GAP := 15.0 # ponytail: fixed gap between orders, not in the doc; tune in playtests
 const DRINKS := {"espresso": 40, "latte": 60, "double": 70}
 const PERFECT_BONUS := 100
 const EXPIRE_PENALTY := 20
@@ -65,7 +65,7 @@ func tick(delta: float) -> void:
 			score -= EXPIRE_PENALTY
 			ticket_expired.emit(t)
 	_spawn_in -= delta
-	if _spawn_in <= 0.0 and tickets.size() < MAX_TICKETS:
+	if _spawn_in <= 0.0:
 		_spawn_in = SPAWN_GAP
 		var t := Ticket.new()
 		t.drink = DRINKS.keys().pick_random()

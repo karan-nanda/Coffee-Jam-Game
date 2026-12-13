@@ -7,6 +7,7 @@ const DASH := Color(0.47, 0.37, 0.3)
 const GRINDER := preload("res://stations/art/krutik/bulk_coffee_grinder.png")
 const MACHINE := preload("res://stations/art/krutik/espresso_bar_counter.png")
 const MILK := preload("res://stations/art/jpcu/kettle.png")
+const FONT := preload("res://player/help/font/Chewy-Regular.ttf")
 const CUP := preload("res://art/cozy/cups/cup_white.png")
 const RECIPES := [
 	["#1", "Espresso", [[GRINDER, "Grinder"], [MACHINE, "Espresso\nmachine"], [CUP, "Cup"]]],
@@ -15,6 +16,8 @@ const RECIPES := [
 ]
 
 static var seen := false
+
+var recipe_hint := Label.new()
 
 var instructions := make_instructions()
 var recipes := make_recipes()
@@ -25,6 +28,7 @@ var pause_button := Button.new()
 func _ready() -> void:
 	layer = 10
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(preload("res://player/help/rush.gd").new())
 	add_child(instructions)
 	add_child(recipes)
 	recipes.hide()
@@ -34,6 +38,7 @@ func _ready() -> void:
 	pause_button.add_theme_stylebox_override("normal", style(CREAM, BROWN, 4, 8))
 	pause_button.add_theme_stylebox_override("hover", style(BOX, BROWN, 4, 8))
 	pause_button.add_theme_stylebox_override("pressed", style(BOX, BROWN, 4, 8))
+	pause_button.add_theme_font_override("font", FONT)
 	pause_button.focus_mode = Control.FOCUS_NONE
 	pause_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	pause_button.offset_left = -190
@@ -53,10 +58,17 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
+	var go: bool = event.is_action("interact") or event.keycode == KEY_ENTER
 	if instructions.visible:
-		if event.is_action("interact") or event.keycode == KEY_ENTER:
+		if go:
 			instructions.hide()
+			recipes.show()
+			get_viewport().set_input_as_handled()
+	elif not seen:
+		if go:
+			recipes.hide()
 			seen = true
+			recipe_hint.text = "Press F to close"
 			get_tree().paused = false
 			get_viewport().set_input_as_handled()
 	elif event.keycode == KEY_ESCAPE or event.keycode == KEY_P:
@@ -105,6 +117,7 @@ func button(label: String, action: Callable) -> Button:
 	b.add_theme_stylebox_override("hover", style(Color(0.86, 0.78, 0.69), BROWN, 4, 8))
 	b.add_theme_stylebox_override("pressed", style(Color(0.86, 0.78, 0.69), BROWN, 4, 8))
 	b.add_theme_stylebox_override("focus", style(Color(0.86, 0.78, 0.69), BROWN, 4, 8))
+	b.add_theme_font_override("font", FONT)
 	b.pressed.connect(action)
 	return b
 
@@ -117,7 +130,7 @@ func make_instructions() -> Control:
 	list.add_child(row(keys(["F"]), "Recipe cheat sheet"))
 	list.add_child(row(keys(["Q"]), "Drink coffee for stamina"))
 	list.add_child(text("Put coffee on any counter while you make other orders.", 26))
-	list.add_child(text("Press E to start", 34))
+	list.add_child(text("Press E for recipes", 34))
 	return page
 
 
@@ -136,7 +149,8 @@ func make_recipes() -> Control:
 		for i in r[2].size():
 			steps.add_child(step(i + 1, r[2][i][0], r[2][i][1]))
 		list.add_child(steps)
-	list.add_child(text("Press F to close", 26))
+	recipe_hint = text("Press F to close" if seen else "Press E to start", 30)
+	list.add_child(recipe_hint)
 	return page
 
 
@@ -238,6 +252,7 @@ func text(s: String, font: int) -> Label:
 	l.text = s
 	l.add_theme_font_size_override("font_size", font)
 	l.add_theme_color_override("font_color", BROWN)
+	l.add_theme_font_override("font", FONT)
 	return l
 
 
