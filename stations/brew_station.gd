@@ -29,12 +29,17 @@ func _process(delta: float) -> void:
 
 
 func interact(barista: Barista) -> void:
+	var held := barista.held
 	if output != null:
-		if barista.held == null:
+		if held == null:
 			barista.pick_up(output)
 			output = null
+		elif held.kind == Item.Kind.CUP and held.can_accept(output):
+			held.add_part(output)
+			output = null
+			Sound.play("pour")
 	elif time_left <= 0.0:
-		if not needs_input and barista.held == null:
+		if not needs_input:
 			start_work()
 		elif needs_input and barista.held != null and barista.held.kind == input_kind:
 			barista.drop().queue_free()

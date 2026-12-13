@@ -3,8 +3,8 @@ extends Node2D
 
 enum Kind { GROUNDS, SHOT, MILK, CUP }
 
-const FRESH_TIME := 8.0
-const PERFECT_TIME := 4.0
+const FRESH_TIME := 20.0
+const PERFECT_TIME := 10.0
 const TEXTURES := {
 	Kind.GROUNDS: preload("res://art/cozy/counter/jar_4.png"),
 	Kind.SHOT: preload("res://art/cozy/cups/glass_mocha.png"),
@@ -47,7 +47,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if has_freshness() and age < FRESH_TIME:
+	if has_freshness() and age < FRESH_TIME and not get_parent() is Item:
 		var was_perfect := age < PERFECT_TIME
 		age = minf(age + delta, FRESH_TIME)
 		if was_perfect and age >= PERFECT_TIME and not get_parent() is Item:

@@ -42,6 +42,6 @@ func _ready() -> void:
 	box.add_child(retry)
 	var menu := Button.new()
 	menu.text = "Menu"
-	menu.pressed.connect(func(): get_tree().change_scene_to_file("res://ui/title.tscn"))
+	menu.pressed.connect(func(): get_tree().change_scene_to_file("res://title_screen.tscn"))
 	box.add_child(menu)
 	retry.grab_focus()

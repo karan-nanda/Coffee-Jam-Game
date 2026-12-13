@@ -32,7 +32,7 @@ func _init() -> void:
 	assert(g.speed_scale() == 1.0, "full caffeine = full speed")
 
 	g.start()
-	for i in 60:
+	for i in 120:
 		g.tick(1.0)
 	assert(g.tickets.size() == 3, "never more than 3 tickets")
 	assert(g.score < 0, "expired tickets cost points")

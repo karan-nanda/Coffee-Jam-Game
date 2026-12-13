@@ -33,9 +33,13 @@ func animate() -> void:
 
 func update_target() -> void:
 	var best: Station = null
-	var best_d := reach
+	var best_d := INF
 	for s in get_tree().get_nodes_in_group("stations"):
 		var d: float = ((s.global_position - global_position) * Vector2(1, 2)).length()
+		if d >= reach:
+			continue
+		if s is Shelf:
+			d += reach
 		if d < best_d:
 			best_d = d
 			best = s
