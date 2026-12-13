@@ -1,10 +1,7 @@
-[gd_scene format=3 uid="uid://ekuwgmbod8j4"]
+[gd_scene load_steps=2 format=3 uid="uid://ekuwgmbod8j4"]
+
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="1"]
 
 [node name="Main" type="Node2D"]
 
-[node name="Label" type="Label" parent="."]
-offset_left = 40.0
-offset_top = 40.0
-offset_right = 640.0
-offset_bottom = 80.0
-text = "Coffee Jam Game - empty build"
+[node name="HUD" parent="." instance=ExtResource("1")]

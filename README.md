@@ -35,8 +35,23 @@ Each person edits only their own folder. When two people edit the same scene, gi
 |---|---|
 | `move_up` / `move_down` / `move_left` / `move_right` | W A S D or the arrow keys |
 | `interact` | E or Space |
+| `drink` | Q (the barista drinks the cup they carry instead of serving it) |
 
 Read them in code with `Input.is_action_pressed("move_up")` and `Input.is_action_just_pressed("interact")`.
+
+## Hooking into the game (`Game`)
+
+Tickets, score, clock and stars live in the global script `Game` ([ui/game.gd](ui/game.gd)), which every scene can reach.
+
+- **Pickup window (Sameer):** call `Game.serve("latte", perfect)` when a cup is handed over. Drink names are `"espresso"`, `"latte"` and `"double"`. `perfect` is true when every part was still green. It returns `false` if no ticket wants that drink, so the window refuses the cup.
+- **Caffeine (Sameer):** the barista's stamina drains over time. When the player presses `drink` while carrying a finished cup, call `Game.drink("latte")` and destroy the cup: the barista gains the caffeine shown on that order's ticket, and the ticket stays open. Multiply the barista's move speed by `Game.speed_scale()` (1.0 normally, down to 0.5 when out of caffeine).
+- **Sounds:** `Sound` ([ui/sound.gd](ui/sound.gd)) already plays the music, button clicks, and the order, angry-customer, good-serve, bad-serve and results sounds.
+- **Station sounds (Sameer):** call `Sound.play("grinder")`, `"steam"`, `"pour"`, `"bin"` or `"freshness"`. It returns the player, so stop a long sound early with `var s := Sound.play("steam")` then `s.stop()`.
+- **Tuning:** every number (rush length, ticket timer, prices, star scores) is a constant at the top of `ui/game.gd`.
+
+Game flow: `ui/title.tscn` → Play → `main.tscn` (the level, with the HUD on top) → `ui/results.tscn` after 3 minutes.
+
+Test the rules: `godot --headless --path . --script tests/test_game.gd`
 
 ## Git workflow
 
